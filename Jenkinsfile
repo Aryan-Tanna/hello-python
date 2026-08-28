@@ -28,7 +28,7 @@ pipeline {
                         # CHANGE [YOUR_APP_VM_IP] to your App VM External IP
                         
                         ssh -o StrictHostKeyChecking=no aryan@35.244.20.133  "mkdir -p /home/aryan/app"
-                        scp -o StrictHostKeyChecking=no -r * aryan@35.244.20.133 :/home/aryan/app/
+                        scp -o StrictHostKeyChecking=no -r * aryan@35.244.20.133:/home/aryan/app/
                         ssh -o StrictHostKeyChecking=no aryan@35.244.20.133  "
                           sudo systemctl daemon-reload &&
                           sudo systemctl restart flaskapp &&
