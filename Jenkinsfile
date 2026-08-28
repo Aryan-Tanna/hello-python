@@ -5,13 +5,16 @@ pipeline {
         SCANNER = 'SonarScanner'
         SONAR_PROJECT_KEY = 'hello-python'
         SONAR_API_TOKEN = credentials('sonar-token')  // Jenkins secret
-        SONAR_HOST_URL = 'http://34.41.178.220:9000' //Jenkin VM IP
+        
+        // CHANGE THIS to your Jenkins VM External IP
+        SONAR_HOST_URL = 'http://34.93.181.73:9000' 
     }
     stages {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/aditidraut46/hello-python.git'  //github username
+                    // Changed to your GitHub repository
+                    url: 'https://github.com/Aryan-Tanna/hello-python.git'  
             }
         }
         stage('Install & Run Tests') {
@@ -48,14 +51,18 @@ pipeline {
                 sshagent(credentials: ['gce-ssh']) {
                     sh '''
                         echo "Deploying with systemd..."
-                        ssh -o StrictHostKeyChecking=no aditidraut46@34.16.36.23 "mkdir -p /home/aditidraut46/app"    //appvm (to check IP address whoami)
-                        scp -o StrictHostKeyChecking=no -r * aditidraut46@34.16.36.23:/home/aditidraut46/app/
-                        ssh -o StrictHostKeyChecking=no aditidraut46@34.16.36.23 "
+                        
+                        # Replaced 'aditidraut46' with 'aryan' 
+                        # CHANGE [YOUR_APP_VM_IP] to your App VM External IP
+                        
+                        ssh -o StrictHostKeyChecking=no aryan@35.244.20.133 "mkdir -p /home/aryan/app"
+                        scp -o StrictHostKeyChecking=no -r * aryan@35.244.20.133 :/home/aryan/app/
+                        ssh -o StrictHostKeyChecking=no aryan@35.244.20.133  "
                           sudo systemctl daemon-reload &&
                           sudo systemctl restart flaskapp &&
                           sudo systemctl enable flaskapp
                         "
-                        echo "Deployment complete. Check: curl http://34.16.36.23:8080"
+                        echo "Deployment complete. Check: curl http://35.244.20.133 :8080"
                     '''
                 }
             }
